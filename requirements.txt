@@ -1,0 +1,4 @@
+numpy
+statsmodels
+plotly
+dash
