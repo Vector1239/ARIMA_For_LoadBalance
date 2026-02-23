@@ -33,17 +33,17 @@ http://127.0.0.1:8050
 ## Flowchart
 ```mermaid
 flowchart TD
-    A[Start Simulation] --> B[Initialize Servers + Strategy]
-    B --> C{For each time step}
-    C --> D[Set traffic rate\nbase or peak]
-    D --> E[Sample traffic_count ~ Poisson(rate * time_step)]
-    E --> F[Create requests\narrival_time = current_time]
-    F --> G[Select server\nRR/Least/ARIMA]
-    G --> H[Assign to server queue]
-    H --> I[Update servers\nprocess completed requests]
-    I --> J[Record response times\nupdate metrics]
+    A["Start Simulation"] --> B["Initialize Servers + Strategy"]
+    B --> C{"For each time step"}
+    C --> D["Set traffic rate<br/>base or peak"]
+    D --> E["Sample traffic_count from Poisson(rate x time_step)"]
+    E --> F["Create requests<br/>arrival_time = current_time"]
+    F --> G["Select server<br/>RR/Least/ARIMA"]
+    G --> H["Assign to server queue"]
+    H --> I["Update servers<br/>process completed requests"]
+    I --> J["Record response times<br/>update metrics"]
     J --> C
-    C -->|done| K[Aggregate metrics\nand visualize]
+    C -->|done| K["Aggregate metrics<br/>and visualize"]
 ```
 
 ## Files
